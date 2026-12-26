@@ -1,0 +1,60 @@
+# Python caches / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+
+# Local model weights / Ollama runtime data (NEVER commit weights or local logs)
+Ollama/
+OLLAMA_MODELS/
+models/
+model_weights/
+*.gguf
+*.ggml
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Local logs / runtime outputs
+*.log
+audit.log
+e2e_out/
+scan_step*.json
+scan_step*_dryrun.json
+
+# Legacy classic MCP server prototype (kept locally for reference only).
+# It contains demo credential-like strings for DLP examples, so it is not part
+# of the v0.1 scanner repository; sanitize before tracking if you want to keep it.
+mcp.py
+mcp_audit.py
+mcp_security.py
+mcp_tools.py
+PythonApplication1.sln
+PythonApplication1.pyproj
+sandbox/
+outside_secret.txt
+
+# Generated audit outputs: keep only curated v0.1 baseline samples under
+# audit_logs/baseline/; new runs write untracked files under audit_logs/.
+audit_logs/*
+!audit_logs/baseline/
+!audit_logs/baseline/**
