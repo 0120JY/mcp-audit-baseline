@@ -1,9 +1,14 @@
 # MCP 组合风险只读审计流水线（v0.1）
 
-一个仅依赖 Python 标准库的 **MCP（Model Context Protocol）跨工具组合风险扫描器**。
-它对 MCP Server 配置与工具 `inputSchema` 做只读画像，先用确定性规则打出单点硬规则告警并筛选
-可衔接的跨工具候选组合，再把结构化 Prompt 交给本地 Ollama 上的 `qwen3.5:2b` 做组合风险推测，
-最后解析校验并落盘为 JSONL 与 Markdown 审计报告。
+面向 MCP 的只读组合风险审计初版（v0.1）：仅依赖 Python 标准库，硬规则兜底单点高危，
+本地 Ollama（默认 `http://127.0.0.1:11434`，模型目录由 `OLLAMA_MODELS` 指定）驱动 `qwen3.5:2b`
+初筛组合盲区，支持校验降级与 JSONL/Markdown 双留痕。
+
+流水线对 MCP Server 配置与工具 `inputSchema` 做只读画像，先用确定性规则打出单点硬规则告警并筛选
+可衔接的跨工具候选组合，再把结构化 Prompt 交给本地模型 `qwen3.5:2b` 做组合风险推测，最后解析校验
+并落盘为 JSONL 与 Markdown 审计报告。
+
+> **免责声明**：仅作只读审计与研究留痕，不构成安全合规背书，也不对离线小模型误报/漏报承担责任。
 
 > **边界声明**：整条流水线只读——不修改任何 MCP 配置、不调用被扫描工具、不执行拦截或自动修复。
 > 唯一网络访问是调用本机 Ollama HTTP 服务（默认 `http://127.0.0.1:11434`）。
@@ -95,6 +100,10 @@ python e2e_demo.py --num-predict 512 --timeout 60
 - **解析器对格式有假设**：第④步依赖四节标题（如 `【组合链条与数据/控制流向】`）进行切分，
   模型大幅改写标题时可能降级为整体解析并标注 `parse_note`。
 
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE) 许可（Copyright 2026 0120JY）。
+
 ## 目录结构
 
 ```text
@@ -106,6 +115,7 @@ python e2e_demo.py --num-predict 512 --timeout 60
 │   ├── step3.py / step3_config.py / step3_prompt.py / step3_ollama.py / step3_mock.py
 │   └── step5.py / step5_config.py / step5_normalize.py / step5_report.py / step5_mock.py
 ├── audit_logs/baseline/        # 2 份 v0.1 基线报告 + 1 份 JSONL 留痕
+├── LICENSE                     # Apache License 2.0
 ├── .gitignore
 └── README.md
 ```
